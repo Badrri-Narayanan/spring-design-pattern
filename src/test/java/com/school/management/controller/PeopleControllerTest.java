@@ -17,7 +17,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import com.school.management.exception.InvalidPeopleException;
 import com.school.management.model.student.Student;
 import com.school.management.model.student.Students;
-import com.school.management.service.IPeopleService;
+import com.school.management.service.PeopleService;
 
 @WebMvcTest(PeopleController.class)
 class PeopleControllerTest {
@@ -26,7 +26,7 @@ class PeopleControllerTest {
 	MockMvc mockMvc;
 
 	@MockitoBean
-	IPeopleService peopleService;
+	PeopleService peopleService;
 
 	@Test
 	void returnsPeopleUnderDataWithSearchTermPassedThrough() throws Exception {

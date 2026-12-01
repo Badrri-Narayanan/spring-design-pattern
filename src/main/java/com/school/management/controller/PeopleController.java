@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.school.management.model.People;
 import com.school.management.model.Person;
-import com.school.management.service.IPeopleService;
+import com.school.management.service.PeopleService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -16,7 +16,7 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/api")
 @RequiredArgsConstructor
 public class PeopleController {
-	private final IPeopleService peopleService;
+	private final PeopleService peopleService;
 
 	@GetMapping
 	public String test() {
