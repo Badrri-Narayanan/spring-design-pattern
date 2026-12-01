@@ -4,9 +4,9 @@ services:
     restart: always
     environment:
       MYSQL_DATABASE: 'test_db'
-      MYSQL_USER: 'badrri'
-      MYSQL_PASSWORD: 'password@123'
-      MYSQL_ROOT_PASSWORD: 'password123'
+      MYSQL_USER: ${DB_USERNAME:?set DB_USERNAME in .env}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD in .env}
     ports:
       - '3306:3306'
     volumes:
