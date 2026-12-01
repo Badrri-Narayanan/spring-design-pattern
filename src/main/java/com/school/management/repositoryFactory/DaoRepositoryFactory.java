@@ -12,7 +12,7 @@ import com.school.management.repositories.DaoRepository;
 
 @Service
 public class DaoRepositoryFactory implements AbstractDaoRepositoryFactory {
-	private static Map<String, DaoRepository> repositories;
+	private final Map<String, DaoRepository> repositories = new HashMap<>();
 	
 	private final DaoRepository studentRepository;
 	private final DaoRepository teacherRepository;
@@ -25,7 +25,6 @@ public class DaoRepositoryFactory implements AbstractDaoRepositoryFactory {
 	
 	@PostConstruct
 	private void registerRepositories() {
-		repositories = new HashMap<>();
 		repositories.put("student", studentRepository);
 		repositories.put("teacher", teacherRepository);
 	}
