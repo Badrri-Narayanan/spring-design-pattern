@@ -36,6 +36,25 @@ jobs:
           java-version: ${{ matrix.java }}
           cache: maven
 
+      # setup-java caches ~/.m2/repository only. The Maven distribution that ./mvnw
+      # downloads lives in ~/.m2/wrapper, so it is cached separately.
+      - name: Cache Maven wrapper distribution
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/wrapper
+          key: maven-wrapper-${{ hashFiles('.mvn/wrapper/maven-wrapper.properties') }}
+
+      # On a cache miss, ./mvnw downloads Maven from Maven Central, which can answer
+      # HTTP 429 (rate limited) to shared runner IPs. Retry with backoff.
+      - name: Download Maven
+        run: |
+          for attempt in 1 2 3 4; do
+            ./mvnw --batch-mode --version && exit 0
+            echo "::warning::Maven download failed (attempt $attempt), retrying in $((attempt * 15))s"
+            sleep $((attempt * 15))
+          done
+          exit 1
+
       # Unit tests (surefire), then Testcontainers integration tests (failsafe).
       # GitHub-hosted Ubuntu runners include Docker, so no extra setup is needed.
       - name: Build and verify
