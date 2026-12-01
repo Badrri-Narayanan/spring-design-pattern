@@ -14,7 +14,7 @@ import com.school.management.repository.PeopleRepository;
 class DefaultPeopleRepositoryFactoryTest {
 
 	@Test
-	void registersEachRepositoryUnderItsModelName() {
+	void registersEachRepositoryUnderItsPersonType() {
 		PeopleRepository students = repository("student");
 		PeopleRepository teachers = repository("teacher");
 
@@ -22,28 +22,28 @@ class DefaultPeopleRepositoryFactoryTest {
 
 		assertThat(factory.getRepository("student")).isSameAs(students);
 		assertThat(factory.getRepository("teacher")).isSameAs(teachers);
-		assertThat(factory.isValidModelName("student")).isTrue();
+		assertThat(factory.supports("student")).isTrue();
 	}
 
 	@Test
 	void unknownModelIsNotValid() {
 		DefaultPeopleRepositoryFactory factory = new DefaultPeopleRepositoryFactory(List.of(repository("student")));
 
-		assertThat(factory.isValidModelName("parent")).isFalse();
+		assertThat(factory.supports("parent")).isFalse();
 		assertThat(factory.getRepository("parent")).isNull();
 	}
 
 	@Test
-	void duplicateModelNamesFailFast() {
+	void duplicatePersonTypesFailFast() {
 		assertThatThrownBy(() -> new DefaultPeopleRepositoryFactory(List.of(repository("student"), repository("student"))))
 				.isInstanceOf(IllegalStateException.class);
 	}
 
-	private static PeopleRepository repository(String modelName) {
+	private static PeopleRepository repository(String personType) {
 		return new PeopleRepository() {
 			@Override
-			public String modelName() {
-				return modelName;
+			public String personType() {
+				return personType;
 			}
 
 			@Override

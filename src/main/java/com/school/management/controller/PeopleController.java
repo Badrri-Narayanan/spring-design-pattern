@@ -23,9 +23,9 @@ public class PeopleController {
 		return "server online";
 	}
 	
-	@GetMapping("/{people}/all")
-	public People<? extends Person> getPeople(@PathVariable String people,
+	@GetMapping("/{personType}/all")
+	public People<? extends Person> getPeople(@PathVariable String personType,
 			@RequestParam(required = false) String searchTerm) {
-		return peopleService.getAllEntities(people, searchTerm);
+		return peopleService.getAllEntities(personType, searchTerm);
 	}
 }

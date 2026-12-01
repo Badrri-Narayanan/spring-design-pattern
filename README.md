@@ -5,9 +5,9 @@ It exists to demonstrate a few design patterns in a Spring Boot application.
 
 ## Design patterns
 
-- **Factory / registry**: `DefaultPeopleRepositoryFactory` maps a model name from the URL
+- **Factory / registry**: `DefaultPeopleRepositoryFactory` maps a person type from the URL
   (`student`, `teacher`) to the `PeopleRepository` that serves it. Each repository declares its
-  own `modelName()`, and the factory collects every `PeopleRepository` bean. Adding an entity means
+  own `personType()`, and the factory collects every `PeopleRepository` bean. Adding an entity means
   adding a repository class, without editing the factory.
 - **Programming to interfaces**: the controller depends on `PeopleService`, the service on
   `PeopleRepositoryFactory`, and the factory on `PeopleRepository`.
@@ -70,10 +70,10 @@ curl 'localhost:8080/api/teacher/all?searchTerm=underwood'
 {"data":[{"name":"Susie Underwood","educational_qualification":"Physics","email":"wuduje@ikunar.na","years_of_experience":6,"employee_number":1}, ...]}
 ```
 
-An unknown model returns `404`:
+An unknown person type returns `404`:
 
 ```json
-{"timestamp":"2026-12-01T21:25:36.051455","message":"Unknown model: parent"}
+{"timestamp":"2026-12-01T21:25:36.051455","message":"Unknown person type: parent"}
 ```
 
 ## Tests

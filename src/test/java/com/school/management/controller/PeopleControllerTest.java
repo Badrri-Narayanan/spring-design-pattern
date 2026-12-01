@@ -14,7 +14,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import com.school.management.exception.InvalidPeopleException;
+import com.school.management.exception.UnknownPersonTypeException;
 import com.school.management.model.student.Student;
 import com.school.management.model.student.Students;
 import com.school.management.service.PeopleService;
@@ -42,10 +42,10 @@ class PeopleControllerTest {
 
 	@Test
 	void unknownModelReturns404WithMessage() throws Exception {
-		when(peopleService.getAllEntities("parent", null)).thenThrow(new InvalidPeopleException("Unknown model: parent"));
+		when(peopleService.getAllEntities("parent", null)).thenThrow(new UnknownPersonTypeException("Unknown person type: parent"));
 
 		mockMvc.perform(get("/api/parent/all"))
 				.andExpect(status().isNotFound())
-				.andExpect(jsonPath("$.message").value("Unknown model: parent"));
+				.andExpect(jsonPath("$.message").value("Unknown person type: parent"));
 	}
 }

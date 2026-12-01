@@ -2,7 +2,7 @@ package com.school.management.service;
 
 import org.springframework.stereotype.Service;
 
-import com.school.management.exception.InvalidPeopleException;
+import com.school.management.exception.UnknownPersonTypeException;
 import com.school.management.model.People;
 import com.school.management.model.Person;
 import com.school.management.repository.factory.PeopleRepositoryFactory;
@@ -16,16 +16,14 @@ public class DefaultPeopleService implements PeopleService {
 	private final PeopleRepositoryFactory repositoryFactory;
 
 	@Override
-	public People<? extends Person> getAllEntities(String modelName, String searchTerm) {
-		// validate modelName
-		validate(modelName);
-		
-		return repositoryFactory.getRepository(modelName).getAll(searchTerm);
+	public People<? extends Person> getAllEntities(String personType, String searchTerm) {
+		requireSupported(personType);
+		return repositoryFactory.getRepository(personType).getAll(searchTerm);
 	}
 
-	private void validate(String modelName) {
-		if(!repositoryFactory.isValidModelName(modelName)) {
-			throw new InvalidPeopleException("Unknown model: " + modelName);
+	private void requireSupported(String personType) {
+		if (!repositoryFactory.supports(personType)) {
+			throw new UnknownPersonTypeException("Unknown person type: " + personType);
 		}
 	}
 

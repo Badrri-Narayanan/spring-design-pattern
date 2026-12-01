@@ -10,8 +10,8 @@ import org.springframework.stereotype.Component;
 import com.school.management.repository.PeopleRepository;
 
 /**
- * Looks up a {@link PeopleRepository} by model name. Every {@code PeopleRepository} bean registers
- * itself through {@link PeopleRepository#modelName()}, so a new entity needs no change here.
+ * Looks up a {@link PeopleRepository} by person type. Every {@code PeopleRepository} bean registers
+ * itself through {@link PeopleRepository#personType()}, so a new entity needs no change here.
  */
 @Component
 public class DefaultPeopleRepositoryFactory implements PeopleRepositoryFactory {
@@ -19,17 +19,17 @@ public class DefaultPeopleRepositoryFactory implements PeopleRepositoryFactory {
 
 	public DefaultPeopleRepositoryFactory(List<PeopleRepository> repositories) {
 		this.repositories = repositories.stream()
-				.collect(Collectors.toUnmodifiableMap(PeopleRepository::modelName, Function.identity()));
+				.collect(Collectors.toUnmodifiableMap(PeopleRepository::personType, Function.identity()));
 	}
 
 	@Override
-	public PeopleRepository getRepository(String modelName) {
-		return repositories.get(modelName);
+	public PeopleRepository getRepository(String personType) {
+		return repositories.get(personType);
 	}
 
 	@Override
-	public boolean isValidModelName(String modelName) {
-		return repositories.containsKey(modelName);
+	public boolean supports(String personType) {
+		return repositories.containsKey(personType);
 	}
 
 }

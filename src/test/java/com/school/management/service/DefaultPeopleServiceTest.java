@@ -14,7 +14,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import com.school.management.exception.InvalidPeopleException;
+import com.school.management.exception.UnknownPersonTypeException;
 import com.school.management.model.People;
 import com.school.management.model.Person;
 import com.school.management.model.student.Student;
@@ -37,7 +37,7 @@ class DefaultPeopleServiceTest {
 	@Test
 	void returnsPeopleFromTheRepositoryForTheModel() {
 		Students students = new Students(List.of(new Student()));
-		when(repositoryFactory.isValidModelName("student")).thenReturn(true);
+		when(repositoryFactory.supports("student")).thenReturn(true);
 		when(repositoryFactory.getRepository("student")).thenReturn(studentRepository);
 		when(studentRepository.getAll("ann")).thenAnswer(invocation -> students);
 
@@ -48,11 +48,11 @@ class DefaultPeopleServiceTest {
 
 	@Test
 	void rejectsUnknownModelWithoutTouchingRepositories() {
-		when(repositoryFactory.isValidModelName("parent")).thenReturn(false);
+		when(repositoryFactory.supports("parent")).thenReturn(false);
 
 		assertThatThrownBy(() -> peopleService.getAllEntities("parent", null))
-				.isInstanceOf(InvalidPeopleException.class)
-				.hasMessage("Unknown model: parent");
+				.isInstanceOf(UnknownPersonTypeException.class)
+				.hasMessage("Unknown person type: parent");
 		verify(repositoryFactory, never()).getRepository("parent");
 	}
 }

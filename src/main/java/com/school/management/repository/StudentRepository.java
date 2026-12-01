@@ -20,7 +20,7 @@ public class StudentRepository implements PeopleRepository {
 	private final JdbcTemplate jdbcTemplate;
 
 	@Override
-	public String modelName() {
+	public String personType() {
 		return "student";
 	}
 

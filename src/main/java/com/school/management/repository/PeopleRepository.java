@@ -6,7 +6,7 @@ import com.school.management.model.Person;
 public interface PeopleRepository {
 
 	/** Path segment this repository is served under, e.g. {@code student}. */
-	String modelName();
+	String personType();
 
 	People<? extends Person> getAll(String searchTerm);
 
