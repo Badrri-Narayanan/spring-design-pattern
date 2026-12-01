@@ -16,7 +16,7 @@ public class PeopleService implements IPeopleService {
 	}
 
 	@Override
-	public People getAllEntities(String modelName, String searchTerm) throws Exception {
+	public People getAllEntities(String modelName, String searchTerm) {
 		// validate modelName
 		validate(modelName);
 		

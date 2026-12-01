@@ -24,7 +24,7 @@ public class PeopleController {
 	}
 	
 	@GetMapping("/{people}/all")
-	public People getPeople(@PathVariable String people, String searchTerm) throws Exception {
+	public People getPeople(@PathVariable String people, String searchTerm) {
 		return peopleService.getAllEntities(people, searchTerm);
 	}
 }
