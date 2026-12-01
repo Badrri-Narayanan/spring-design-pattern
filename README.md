@@ -16,6 +16,112 @@ It exists to demonstrate a few design patterns in a Spring Boot application.
 
 Request flow: `PeopleController` → `DefaultPeopleService` → `DefaultPeopleRepositoryFactory` → `StudentRepository` / `TeacherRepository` → MySQL.
 
+### Class diagram
+
+```mermaid
+classDiagram
+    direction TB
+
+    class PeopleController {
+        -PeopleService peopleService
+        +healthCheck() String
+        +getPeople(String personType, String searchTerm) PeopleResponse
+    }
+    class PeopleResponse {
+        <<record>>
+        +List~Person~ data
+    }
+    class PeopleControllerAdvice {
+        +handleUnknownPersonType(UnknownPersonTypeException ex) ResponseEntity
+    }
+    class UnknownPersonTypeException
+
+    class PeopleService {
+        <<interface>>
+        +findPeople(String personType, String searchTerm) List~Person~
+    }
+    class DefaultPeopleService {
+        -PeopleRepositoryFactory repositoryFactory
+        +findPeople(String personType, String searchTerm) List~Person~
+        -requireSupported(String personType)
+    }
+
+    class PeopleRepositoryFactory {
+        <<interface>>
+        +getRepository(String personType) PeopleRepository
+        +supports(String personType) boolean
+    }
+    class DefaultPeopleRepositoryFactory {
+        -Map~String,PeopleRepository~ repositories
+        +DefaultPeopleRepositoryFactory(List~PeopleRepository~ repositories)
+    }
+
+    class PeopleRepository {
+        <<interface>>
+        +personType() String
+        +findByName(String searchTerm) List~Person~
+    }
+    class StudentRepository {
+        +personType() String
+        +findByName(String searchTerm) List~Student~
+    }
+    class TeacherRepository {
+        +personType() String
+        +findByName(String searchTerm) List~Teacher~
+    }
+
+    class Person {
+        <<interface>>
+        +getName() String
+        +getEmail() String
+    }
+    class Student {
+        -int rollNumber
+        -String name
+        -LocalDate dateOfBirth
+        -String email
+        -String currentGrade
+    }
+    class Teacher {
+        -String name
+        -String educationalQualification
+        -String email
+        -int yearsOfExperience
+        -int employeeNumber
+    }
+
+    PeopleController --> PeopleService : depends on
+    PeopleController ..> PeopleResponse : wraps results in
+    PeopleService <|.. DefaultPeopleService
+    DefaultPeopleService --> PeopleRepositoryFactory : depends on
+    DefaultPeopleService ..> UnknownPersonTypeException : throws
+    PeopleControllerAdvice ..> UnknownPersonTypeException : maps to 404
+    PeopleRepositoryFactory <|.. DefaultPeopleRepositoryFactory
+    DefaultPeopleRepositoryFactory o-- "*" PeopleRepository : registry keyed by personType
+    PeopleRepository <|.. StudentRepository
+    PeopleRepository <|.. TeacherRepository
+    StudentRepository ..> Student : returns
+    TeacherRepository ..> Teacher : returns
+    Person <|.. Student
+    Person <|.. Teacher
+    PeopleResponse o-- "*" Person
+
+    note for DefaultPeopleRepositoryFactory "Factory / registry: Spring injects every\nPeopleRepository bean, keyed by personType()"
+    note for PeopleRepository "Add a person type by adding an implementation;\nthe factory does not change (open/closed)"
+```
+
+How to read it:
+
+- **Factory / registry**: `DefaultPeopleRepositoryFactory` aggregates (`o--`) every `PeopleRepository`
+  and hands out the one that matches the person type in the URL.
+- **Programming to interfaces**: every `-->` dependency points at an `<<interface>>`
+  (`PeopleService`, `PeopleRepositoryFactory`, `PeopleRepository`), never at an implementation.
+  Implementations realise (`<|..`) those interfaces.
+- **Polymorphic domain model**: `Student` and `Teacher` both realise `Person`, which lets one
+  `PeopleResponse` and one service method serve both types.
+- **Centralised error handling**: `DefaultPeopleService` throws `UnknownPersonTypeException`, and
+  `PeopleControllerAdvice` turns it into a 404 for every endpoint.
+
 ## Requirements
 
 - Java 17+
