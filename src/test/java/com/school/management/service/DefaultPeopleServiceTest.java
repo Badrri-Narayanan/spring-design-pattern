@@ -33,7 +33,7 @@ class DefaultPeopleServiceTest {
 	DefaultPeopleService peopleService;
 
 	@Test
-	void returnsPeopleFromTheRepositoryForTheModel() {
+	void returnsPeopleFromTheRepositoryForThePersonType() {
 		List<Student> students = List.of(new Student());
 		when(repositoryFactory.supports("student")).thenReturn(true);
 		when(repositoryFactory.getRepository("student")).thenReturn(studentRepository);
@@ -45,7 +45,7 @@ class DefaultPeopleServiceTest {
 	}
 
 	@Test
-	void rejectsUnknownModelWithoutTouchingRepositories() {
+	void rejectsUnknownPersonTypeWithoutTouchingRepositories() {
 		when(repositoryFactory.supports("parent")).thenReturn(false);
 
 		assertThatThrownBy(() -> peopleService.findPeople("parent", null))

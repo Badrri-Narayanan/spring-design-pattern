@@ -40,7 +40,7 @@ class PeopleControllerTest {
 	}
 
 	@Test
-	void unknownModelReturns404WithMessage() throws Exception {
+	void unknownPersonTypeReturns404WithMessage() throws Exception {
 		when(peopleService.findPeople("parent", null)).thenThrow(new UnknownPersonTypeException("Unknown person type: parent"));
 
 		mockMvc.perform(get("/api/parent/all"))

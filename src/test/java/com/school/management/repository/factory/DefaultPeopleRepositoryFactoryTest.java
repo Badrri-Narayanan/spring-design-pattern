@@ -25,7 +25,7 @@ class DefaultPeopleRepositoryFactoryTest {
 	}
 
 	@Test
-	void unknownModelIsNotValid() {
+	void unknownPersonTypeIsNotSupported() {
 		DefaultPeopleRepositoryFactory factory = new DefaultPeopleRepositoryFactory(List.of(repository("student")));
 
 		assertThat(factory.supports("parent")).isFalse();
