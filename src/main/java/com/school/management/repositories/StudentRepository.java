@@ -20,6 +20,11 @@ public class StudentRepository implements DaoRepository {
 	}
 	
 	@Override
+	public String modelName() {
+		return "student";
+	}
+
+	@Override
 	public People getAll(String searchTerm) {
 		log.info("fetching list of students");
 		return new Students(jdbcTemplate.query(

@@ -1,32 +1,25 @@
 package com.school.management.repositoryFactory;
 
-import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
-import jakarta.annotation.PostConstruct;
-
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import com.school.management.repositories.DaoRepository;
 
+/**
+ * Looks up a {@link DaoRepository} by model name. Every {@code DaoRepository} bean registers
+ * itself through {@link DaoRepository#modelName()}, so a new entity needs no change here.
+ */
 @Service
 public class DaoRepositoryFactory implements AbstractDaoRepositoryFactory {
-	private final Map<String, DaoRepository> repositories = new HashMap<>();
-	
-	private final DaoRepository studentRepository;
-	private final DaoRepository teacherRepository;
+	private final Map<String, DaoRepository> repositories;
 
-	public DaoRepositoryFactory(@Qualifier("studentRepository") DaoRepository studentRepository,
-			@Qualifier("teacherRepository") DaoRepository teacherRepository) {
-		this.studentRepository = studentRepository;
-		this.teacherRepository = teacherRepository;
-	}
-	
-	@PostConstruct
-	private void registerRepositories() {
-		repositories.put("student", studentRepository);
-		repositories.put("teacher", teacherRepository);
+	public DaoRepositoryFactory(List<DaoRepository> repositories) {
+		this.repositories = repositories.stream()
+				.collect(Collectors.toUnmodifiableMap(DaoRepository::modelName, Function.identity()));
 	}
 
 	@Override

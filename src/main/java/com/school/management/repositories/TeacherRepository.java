@@ -20,6 +20,11 @@ public class TeacherRepository implements DaoRepository {
 	}
 	
 	@Override
+	public String modelName() {
+		return "teacher";
+	}
+
+	@Override
 	public People getAll(String searchTerm) {
 		log.info("fetching list of teachers");
 		return new Teachers(jdbcTemplate.query("select id, name, email, edu_qualification, years_of_exp from teachers;",
