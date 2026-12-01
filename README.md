@@ -182,10 +182,31 @@ An unknown person type returns `404`:
 {"timestamp":"2026-12-01T21:25:36.051455","message":"Unknown person type: parent"}
 ```
 
+### Running with Testcontainers instead
+
+To skip docker-compose and the `.env` file, run the app against a throwaway MySQL container
+seeded with the same `seedData.sql`:
+
+```sh
+./mvnw spring-boot:test-run
+```
+
 ## Tests
 
 ```sh
-./mvnw test
+./mvnw test     # unit and @WebMvcTest slice tests, no Docker needed
+./mvnw verify   # also runs the *IT integration tests against MySQL via Testcontainers
 ```
 
-The tests are unit and `@WebMvcTest` slice tests, so they don't need a running database.
+The integration tests start `mysql:8` through Testcontainers, seed it with
+`DB_info/seedData.sql`, and connect Spring to it with `@ServiceConnection`:
+
+- `StudentRepositoryIT` / `TeacherRepositoryIT` (`@JdbcTest`) test the real SQL
+- `SchoolManagementApplicationIT` boots the whole app and calls the API over HTTP
+
+They need a running Docker engine. With Colima, point Testcontainers at its socket first:
+
+```sh
+export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
+export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
+```
