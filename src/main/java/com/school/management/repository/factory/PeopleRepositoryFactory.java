@@ -1,8 +1,8 @@
-package com.school.management.repositoryFactory;
+package com.school.management.repository.factory;
 
 import com.school.management.repository.PeopleRepository;
 
-public interface AbstractDaoRepositoryFactory {
+public interface PeopleRepositoryFactory {
 	PeopleRepository getRepository(String modelName);
 	boolean isValidModelName(String modelName);
 }

@@ -20,13 +20,13 @@ import com.school.management.model.Person;
 import com.school.management.model.student.Student;
 import com.school.management.model.student.Students;
 import com.school.management.repository.PeopleRepository;
-import com.school.management.repositoryFactory.AbstractDaoRepositoryFactory;
+import com.school.management.repository.factory.PeopleRepositoryFactory;
 
 @ExtendWith(MockitoExtension.class)
 class DefaultPeopleServiceTest {
 
 	@Mock
-	AbstractDaoRepositoryFactory daoRepositoryFactory;
+	PeopleRepositoryFactory repositoryFactory;
 
 	@Mock
 	PeopleRepository studentRepository;
@@ -37,8 +37,8 @@ class DefaultPeopleServiceTest {
 	@Test
 	void returnsPeopleFromTheRepositoryForTheModel() {
 		Students students = new Students(List.of(new Student()));
-		when(daoRepositoryFactory.isValidModelName("student")).thenReturn(true);
-		when(daoRepositoryFactory.getRepository("student")).thenReturn(studentRepository);
+		when(repositoryFactory.isValidModelName("student")).thenReturn(true);
+		when(repositoryFactory.getRepository("student")).thenReturn(studentRepository);
 		when(studentRepository.getAll("ann")).thenAnswer(invocation -> students);
 
 		People<? extends Person> result = peopleService.getAllEntities("student", "ann");
@@ -48,11 +48,11 @@ class DefaultPeopleServiceTest {
 
 	@Test
 	void rejectsUnknownModelWithoutTouchingRepositories() {
-		when(daoRepositoryFactory.isValidModelName("parent")).thenReturn(false);
+		when(repositoryFactory.isValidModelName("parent")).thenReturn(false);
 
 		assertThatThrownBy(() -> peopleService.getAllEntities("parent", null))
 				.isInstanceOf(InvalidPeopleException.class)
 				.hasMessage("Unknown model: parent");
-		verify(daoRepositoryFactory, never()).getRepository("parent");
+		verify(repositoryFactory, never()).getRepository("parent");
 	}
 }

@@ -5,16 +5,16 @@ It exists to demonstrate a few design patterns in a Spring Boot application.
 
 ## Design patterns
 
-- **Factory / registry**: `DaoRepositoryFactory` maps a model name from the URL
+- **Factory / registry**: `DefaultPeopleRepositoryFactory` maps a model name from the URL
   (`student`, `teacher`) to the `PeopleRepository` that serves it. Each repository declares its
   own `modelName()`, and the factory collects every `PeopleRepository` bean. Adding an entity means
   adding a repository class, without editing the factory.
 - **Programming to interfaces**: the controller depends on `PeopleService`, the service on
-  `AbstractDaoRepositoryFactory`, and the factory on `PeopleRepository`.
+  `PeopleRepositoryFactory`, and the factory on `PeopleRepository`.
 - **Generic model hierarchy**: `People<T extends Person>` is the response wrapper, with
   `Students` and `Teachers` as typed subclasses.
 
-Request flow: `PeopleController` → `DefaultPeopleService` → `DaoRepositoryFactory` → `StudentRepository` / `TeacherRepository` → MySQL.
+Request flow: `PeopleController` → `DefaultPeopleService` → `DefaultPeopleRepositoryFactory` → `StudentRepository` / `TeacherRepository` → MySQL.
 
 ## Requirements
 
