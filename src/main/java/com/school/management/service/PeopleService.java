@@ -25,7 +25,7 @@ public class PeopleService implements IPeopleService {
 
 	private void validate(String modelName) {
 		if(!daoRepositoryFactory.isValidModelName(modelName)) {
-			throw new InvalidPeopleException("Invalid model name");
+			throw new InvalidPeopleException("Unknown model: " + modelName);
 		}
 	}
 
