@@ -5,7 +5,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.school.management.model.interfaces.People;
+import com.school.management.model.People;
+import com.school.management.model.Person;
 import com.school.management.service.IPeopleService;
 
 @RestController
@@ -24,7 +25,7 @@ public class PeopleController {
 	}
 	
 	@GetMapping("/{people}/all")
-	public People getPeople(@PathVariable String people, String searchTerm) {
+	public People<? extends Person> getPeople(@PathVariable String people, String searchTerm) {
 		return peopleService.getAllEntities(people, searchTerm);
 	}
 }

@@ -1,7 +1,7 @@
 package com.school.management.model.teacher;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.school.management.model.interfaces.Person;
+import com.school.management.model.Person;
 
 public class Teacher implements Person {
 	@JsonProperty("name")

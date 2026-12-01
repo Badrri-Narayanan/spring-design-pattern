@@ -5,7 +5,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-import com.school.management.model.interfaces.People;
+import com.school.management.model.People;
+import com.school.management.model.Person;
 import com.school.management.model.teacher.Teacher;
 import com.school.management.model.teacher.Teachers;
 
@@ -25,7 +26,7 @@ public class TeacherRepository implements DaoRepository {
 	}
 
 	@Override
-	public People getAll(String searchTerm) {
+	public People<? extends Person> getAll(String searchTerm) {
 		log.info("fetching list of teachers");
 		return new Teachers(jdbcTemplate.query("select id, name, email, edu_qualification, years_of_exp from teachers;",
 				(rs, rowNum) -> new Teacher(rs.getString("name"), rs.getString("edu_qualification"),

@@ -3,7 +3,8 @@ package com.school.management.service;
 import org.springframework.stereotype.Service;
 
 import com.school.management.exception.InvalidPeopleException;
-import com.school.management.model.interfaces.People;
+import com.school.management.model.People;
+import com.school.management.model.Person;
 import com.school.management.repositoryFactory.AbstractDaoRepositoryFactory;
 
 @Service
@@ -16,7 +17,7 @@ public class PeopleService implements IPeopleService {
 	}
 
 	@Override
-	public People getAllEntities(String modelName, String searchTerm) {
+	public People<? extends Person> getAllEntities(String modelName, String searchTerm) {
 		// validate modelName
 		validate(modelName);
 		
