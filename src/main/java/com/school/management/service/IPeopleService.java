@@ -1,7 +1,8 @@
 package com.school.management.service;
 
-import com.school.management.model.interfaces.People;
+import com.school.management.model.People;
+import com.school.management.model.Person;
 
 public interface IPeopleService {
-	public People getAllEntities(String modelName, String searchTerm) throws Exception;
+	People<? extends Person> getAllEntities(String modelName, String searchTerm);
 }

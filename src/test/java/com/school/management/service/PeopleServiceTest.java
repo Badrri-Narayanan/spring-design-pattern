@@ -1,61 +1,58 @@
 package com.school.management.service;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
-import static org.mockito.ArgumentMatchers.any;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.test.context.SpringBootTest;
 
+import com.school.management.exception.InvalidPeopleException;
+import com.school.management.model.People;
+import com.school.management.model.Person;
 import com.school.management.model.student.Student;
-import com.school.management.model.teacher.Teacher;
-import com.school.management.model.teacher.Teachers;
+import com.school.management.model.student.Students;
+import com.school.management.repositories.DaoRepository;
+import com.school.management.repositoryFactory.AbstractDaoRepositoryFactory;
 
-@SpringBootTest
 @ExtendWith(MockitoExtension.class)
 class PeopleServiceTest {
-	
+
 	@Mock
-	IPeopleService peopleService;
+	AbstractDaoRepositoryFactory daoRepositoryFactory;
 
-	@BeforeEach
-	void setup() {
-		List<Student> mockStudents = new ArrayList<Student>();
-		mockStudents.add(new Student());
+	@Mock
+	DaoRepository studentRepository;
 
-		List<Teacher> mockTeachers = new ArrayList<>();
-		mockTeachers.add(new Teacher());
+	@InjectMocks
+	PeopleService peopleService;
 
-		try {
-			Mockito.when(peopleService.getAllEntities(any(), any())).thenReturn(new Teachers(mockTeachers));
-		} catch(Exception e) {
-			fail("unable to mock");
-		}
+	@Test
+	void returnsPeopleFromTheRepositoryForTheModel() {
+		Students students = new Students(List.of(new Student()));
+		when(daoRepositoryFactory.isValidModelName("student")).thenReturn(true);
+		when(daoRepositoryFactory.getRepository("student")).thenReturn(studentRepository);
+		when(studentRepository.getAll("ann")).thenAnswer(invocation -> students);
+
+		People<? extends Person> result = peopleService.getAllEntities("student", "ann");
+
+		assertThat(result).isSameAs(students);
 	}
 
 	@Test
-	void test_students() {
-		try {
-			assertTrue(peopleService.getAllEntities("student", "").getPeople().size() > 0);
-		} catch(Exception e) {
-			fail("failed");
-		}
-	}
+	void rejectsUnknownModelWithoutTouchingRepositories() {
+		when(daoRepositoryFactory.isValidModelName("parent")).thenReturn(false);
 
-	@Test
-	void test_teachers() {
-		try {
-			assertTrue(peopleService.getAllEntities("teacher", "").getPeople().size() > 0);
-		} catch(Exception e) {
-			fail("failed");
-		}
+		assertThatThrownBy(() -> peopleService.getAllEntities("parent", null))
+				.isInstanceOf(InvalidPeopleException.class)
+				.hasMessage("Unknown model: parent");
+		verify(daoRepositoryFactory, never()).getRepository("parent");
 	}
 }

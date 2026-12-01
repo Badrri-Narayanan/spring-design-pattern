@@ -1,20 +1,22 @@
 package com.school.management.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.school.management.exception.InvalidPeopleException;
-import com.school.management.model.interfaces.People;
+import com.school.management.model.People;
+import com.school.management.model.Person;
 import com.school.management.repositoryFactory.AbstractDaoRepositoryFactory;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class PeopleService implements IPeopleService {
 
-	@Autowired
-	AbstractDaoRepositoryFactory daoRepositoryFactory;
+	private final AbstractDaoRepositoryFactory daoRepositoryFactory;
 
 	@Override
-	public People getAllEntities(String modelName, String searchTerm) throws Exception {
+	public People<? extends Person> getAllEntities(String modelName, String searchTerm) {
 		// validate modelName
 		validate(modelName);
 		
@@ -23,7 +25,7 @@ public class PeopleService implements IPeopleService {
 
 	private void validate(String modelName) {
 		if(!daoRepositoryFactory.isValidModelName(modelName)) {
-			throw new InvalidPeopleException("Invalid model name");
+			throw new InvalidPeopleException("Unknown model: " + modelName);
 		}
 	}
 
