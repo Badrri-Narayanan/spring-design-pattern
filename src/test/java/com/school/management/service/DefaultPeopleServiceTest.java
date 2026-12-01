@@ -19,7 +19,7 @@ import com.school.management.model.People;
 import com.school.management.model.Person;
 import com.school.management.model.student.Student;
 import com.school.management.model.student.Students;
-import com.school.management.repositories.DaoRepository;
+import com.school.management.repository.PeopleRepository;
 import com.school.management.repositoryFactory.AbstractDaoRepositoryFactory;
 
 @ExtendWith(MockitoExtension.class)
@@ -29,7 +29,7 @@ class DefaultPeopleServiceTest {
 	AbstractDaoRepositoryFactory daoRepositoryFactory;
 
 	@Mock
-	DaoRepository studentRepository;
+	PeopleRepository studentRepository;
 
 	@InjectMocks
 	DefaultPeopleService peopleService;

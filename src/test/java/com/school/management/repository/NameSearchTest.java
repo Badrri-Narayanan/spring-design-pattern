@@ -1,4 +1,4 @@
-package com.school.management.repositories;
+package com.school.management.repository;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

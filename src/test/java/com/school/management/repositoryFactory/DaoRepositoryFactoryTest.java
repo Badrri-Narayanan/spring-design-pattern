@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 
 import com.school.management.model.People;
 import com.school.management.model.Person;
-import com.school.management.repositories.DaoRepository;
+import com.school.management.repository.PeopleRepository;
 
 class DaoRepositoryFactoryTest {
 
 	@Test
 	void registersEachRepositoryUnderItsModelName() {
-		DaoRepository students = repository("student");
-		DaoRepository teachers = repository("teacher");
+		PeopleRepository students = repository("student");
+		PeopleRepository teachers = repository("teacher");
 
 		DaoRepositoryFactory factory = new DaoRepositoryFactory(List.of(students, teachers));
 
@@ -39,8 +39,8 @@ class DaoRepositoryFactoryTest {
 				.isInstanceOf(IllegalStateException.class);
 	}
 
-	private static DaoRepository repository(String modelName) {
-		return new DaoRepository() {
+	private static PeopleRepository repository(String modelName) {
+		return new PeopleRepository() {
 			@Override
 			public String modelName() {
 				return modelName;

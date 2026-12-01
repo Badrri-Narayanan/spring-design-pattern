@@ -1,4 +1,4 @@
-package com.school.management.repositories;
+package com.school.management.repository;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -14,7 +14,7 @@ import lombok.extern.slf4j.Slf4j;
 @Repository
 @Slf4j
 @RequiredArgsConstructor
-public class TeacherRepository implements DaoRepository {
+public class TeacherRepository implements PeopleRepository {
 
 	private final JdbcTemplate jdbcTemplate;
 

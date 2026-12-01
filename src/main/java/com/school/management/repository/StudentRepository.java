@@ -1,4 +1,4 @@
-package com.school.management.repositories;
+package com.school.management.repository;
 
 import java.time.LocalDate;
 
@@ -16,7 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 @Repository
 @Slf4j
 @RequiredArgsConstructor
-public class StudentRepository implements DaoRepository {
+public class StudentRepository implements PeopleRepository {
 	private final JdbcTemplate jdbcTemplate;
 
 	@Override

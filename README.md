@@ -6,11 +6,11 @@ It exists to demonstrate a few design patterns in a Spring Boot application.
 ## Design patterns
 
 - **Factory / registry**: `DaoRepositoryFactory` maps a model name from the URL
-  (`student`, `teacher`) to the `DaoRepository` that serves it. Each repository declares its
-  own `modelName()`, and the factory collects every `DaoRepository` bean. Adding an entity means
+  (`student`, `teacher`) to the `PeopleRepository` that serves it. Each repository declares its
+  own `modelName()`, and the factory collects every `PeopleRepository` bean. Adding an entity means
   adding a repository class, without editing the factory.
 - **Programming to interfaces**: the controller depends on `PeopleService`, the service on
-  `AbstractDaoRepositoryFactory`, and the factory on `DaoRepository`.
+  `AbstractDaoRepositoryFactory`, and the factory on `PeopleRepository`.
 - **Generic model hierarchy**: `People<T extends Person>` is the response wrapper, with
   `Students` and `Teachers` as typed subclasses.
 

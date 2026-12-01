@@ -7,23 +7,23 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
-import com.school.management.repositories.DaoRepository;
+import com.school.management.repository.PeopleRepository;
 
 /**
- * Looks up a {@link DaoRepository} by model name. Every {@code DaoRepository} bean registers
- * itself through {@link DaoRepository#modelName()}, so a new entity needs no change here.
+ * Looks up a {@link PeopleRepository} by model name. Every {@code PeopleRepository} bean registers
+ * itself through {@link PeopleRepository#modelName()}, so a new entity needs no change here.
  */
 @Service
 public class DaoRepositoryFactory implements AbstractDaoRepositoryFactory {
-	private final Map<String, DaoRepository> repositories;
+	private final Map<String, PeopleRepository> repositories;
 
-	public DaoRepositoryFactory(List<DaoRepository> repositories) {
+	public DaoRepositoryFactory(List<PeopleRepository> repositories) {
 		this.repositories = repositories.stream()
-				.collect(Collectors.toUnmodifiableMap(DaoRepository::modelName, Function.identity()));
+				.collect(Collectors.toUnmodifiableMap(PeopleRepository::modelName, Function.identity()));
 	}
 
 	@Override
-	public DaoRepository getRepository(String modelName) {
+	public PeopleRepository getRepository(String modelName) {
 		return repositories.get(modelName);
 	}
 
