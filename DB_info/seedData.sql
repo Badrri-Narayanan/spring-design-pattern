@@ -14,7 +14,7 @@ edu_qualification varchar(200) NOT NULL,
 years_of_exp INTEGER NOT NULL DEFAULT 0
 );
 
-INSERT INTO student (name, email, current_grade, date_of_birth) VALUES 
+INSERT INTO students (name, email, current_grade, date_of_birth) VALUES 
 ('Viola Byrd', 'dibno@kurinse.bt', 'Class 8', '1998-02-22'), 
 ('Cora Valdez', 'jedkij@cujukoka.ua', 'Class 2', '1990-12-16'), 
 ('Darrell Singleton', 'ger@lupeni.tg', 'Class 6', '1964-12-11'), 
