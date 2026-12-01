@@ -39,9 +39,9 @@ class DefaultPeopleServiceTest {
 		Students students = new Students(List.of(new Student()));
 		when(repositoryFactory.supports("student")).thenReturn(true);
 		when(repositoryFactory.getRepository("student")).thenReturn(studentRepository);
-		when(studentRepository.getAll("ann")).thenAnswer(invocation -> students);
+		when(studentRepository.findByName("ann")).thenAnswer(invocation -> students);
 
-		People<? extends Person> result = peopleService.getAllEntities("student", "ann");
+		People<? extends Person> result = peopleService.findPeople("student", "ann");
 
 		assertThat(result).isSameAs(students);
 	}
@@ -50,7 +50,7 @@ class DefaultPeopleServiceTest {
 	void rejectsUnknownModelWithoutTouchingRepositories() {
 		when(repositoryFactory.supports("parent")).thenReturn(false);
 
-		assertThatThrownBy(() -> peopleService.getAllEntities("parent", null))
+		assertThatThrownBy(() -> peopleService.findPeople("parent", null))
 				.isInstanceOf(UnknownPersonTypeException.class)
 				.hasMessage("Unknown person type: parent");
 		verify(repositoryFactory, never()).getRepository("parent");

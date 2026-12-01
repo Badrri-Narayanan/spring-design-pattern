@@ -19,13 +19,13 @@ public class PeopleController {
 	private final PeopleService peopleService;
 
 	@GetMapping
-	public String test() {
+	public String healthCheck() {
 		return "server online";
 	}
 	
 	@GetMapping("/{personType}/all")
 	public People<? extends Person> getPeople(@PathVariable String personType,
 			@RequestParam(required = false) String searchTerm) {
-		return peopleService.getAllEntities(personType, searchTerm);
+		return peopleService.findPeople(personType, searchTerm);
 	}
 }

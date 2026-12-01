@@ -47,7 +47,7 @@ class DefaultPeopleRepositoryFactoryTest {
 			}
 
 			@Override
-			public People<? extends Person> getAll(String searchTerm) {
+			public People<? extends Person> findByName(String searchTerm) {
 				return null;
 			}
 		};

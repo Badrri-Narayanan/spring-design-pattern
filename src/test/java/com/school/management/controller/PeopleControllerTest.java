@@ -31,7 +31,7 @@ class PeopleControllerTest {
 	@Test
 	void returnsPeopleUnderDataWithSearchTermPassedThrough() throws Exception {
 		Student viola = new Student(1, "Viola Byrd", LocalDate.of(1998, 2, 22), "viola@example.com", "Class 8");
-		when(peopleService.getAllEntities("student", "vio")).thenAnswer(invocation -> new Students(List.of(viola)));
+		when(peopleService.findPeople("student", "vio")).thenAnswer(invocation -> new Students(List.of(viola)));
 
 		mockMvc.perform(get("/api/student/all").param("searchTerm", "vio"))
 				.andExpect(status().isOk())
@@ -42,7 +42,7 @@ class PeopleControllerTest {
 
 	@Test
 	void unknownModelReturns404WithMessage() throws Exception {
-		when(peopleService.getAllEntities("parent", null)).thenThrow(new UnknownPersonTypeException("Unknown person type: parent"));
+		when(peopleService.findPeople("parent", null)).thenThrow(new UnknownPersonTypeException("Unknown person type: parent"));
 
 		mockMvc.perform(get("/api/parent/all"))
 				.andExpect(status().isNotFound())

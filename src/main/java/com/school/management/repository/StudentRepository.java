@@ -25,7 +25,7 @@ public class StudentRepository implements PeopleRepository {
 	}
 
 	@Override
-	public People<? extends Person> getAll(String searchTerm) {
+	public People<? extends Person> findByName(String searchTerm) {
 		log.info("fetching list of students matching '{}'", searchTerm);
 		return new Students(jdbcTemplate.query(
 				"select id, name, email, current_grade, date_of_birth from students where name like ?",

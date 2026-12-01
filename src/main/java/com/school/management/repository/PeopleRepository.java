@@ -8,6 +8,6 @@ public interface PeopleRepository {
 	/** Path segment this repository is served under, e.g. {@code student}. */
 	String personType();
 
-	People<? extends Person> getAll(String searchTerm);
+	People<? extends Person> findByName(String searchTerm);
 
 }

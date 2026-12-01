@@ -16,9 +16,9 @@ public class DefaultPeopleService implements PeopleService {
 	private final PeopleRepositoryFactory repositoryFactory;
 
 	@Override
-	public People<? extends Person> getAllEntities(String personType, String searchTerm) {
+	public People<? extends Person> findPeople(String personType, String searchTerm) {
 		requireSupported(personType);
-		return repositoryFactory.getRepository(personType).getAll(searchTerm);
+		return repositoryFactory.getRepository(personType).findByName(searchTerm);
 	}
 
 	private void requireSupported(String personType) {
