@@ -7,14 +7,13 @@ import com.school.management.model.People;
 import com.school.management.model.Person;
 import com.school.management.repositoryFactory.AbstractDaoRepositoryFactory;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class PeopleService implements IPeopleService {
 
 	private final AbstractDaoRepositoryFactory daoRepositoryFactory;
-
-	public PeopleService(AbstractDaoRepositoryFactory daoRepositoryFactory) {
-		this.daoRepositoryFactory = daoRepositoryFactory;
-	}
 
 	@Override
 	public People<? extends Person> getAllEntities(String modelName, String searchTerm) {

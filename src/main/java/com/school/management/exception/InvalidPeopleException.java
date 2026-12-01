@@ -1,18 +1,11 @@
 package com.school.management.exception;
 
+import java.io.Serial;
+
+import lombok.experimental.StandardException;
+
+@StandardException
 public class InvalidPeopleException extends RuntimeException {
+	@Serial
 	private static final long serialVersionUID = 1L;
-
-	public InvalidPeopleException() {
-		super();
-	}
-
-	public InvalidPeopleException(String message, Throwable cause) {
-		super(message, cause);
-	}
-
-	public InvalidPeopleException(String message) {
-		super(message);
-	}
-
 }

@@ -10,16 +10,14 @@ import com.school.management.model.People;
 import com.school.management.model.Person;
 import com.school.management.service.IPeopleService;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
 @RequestMapping("/api")
+@RequiredArgsConstructor
 public class PeopleController {
-	
 	private final IPeopleService peopleService;
 
-	public PeopleController(IPeopleService peopleService) {
-		this.peopleService = peopleService;
-	}
-	
 	@GetMapping
 	public String test() {
 		return "server online";
