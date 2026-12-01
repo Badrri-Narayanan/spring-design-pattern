@@ -1,6 +1,6 @@
 package com.school.management.model.student;
 
-import java.sql.Date;
+import java.time.LocalDate;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.school.management.model.Person;
@@ -10,7 +10,7 @@ public class Student implements Person {
 	private String name;
 	
 	@JsonProperty("date_of_birth")
-	private Date dateOfBirth;
+	private LocalDate dateOfBirth;
 	
 	@JsonProperty("roll_number")
 	private int rollNumber;
@@ -27,10 +27,10 @@ public class Student implements Person {
 	public void setName(String name) {
 		this.name = name;
 	}
-	public Date getDateOfBirth() {
+	public LocalDate getDateOfBirth() {
 		return dateOfBirth;
 	}
-	public void setDateOfBirth(Date dateOfBirth) {
+	public void setDateOfBirth(LocalDate dateOfBirth) {
 		this.dateOfBirth = dateOfBirth;
 	}
 	public int getRollNumber() {
@@ -53,7 +53,7 @@ public class Student implements Person {
 	}
 	public Student() {
 	}
-	public Student(int rollNumber, String name, Date dateOfBirth, String email, String currentGrade) {
+	public Student(int rollNumber, String name, LocalDate dateOfBirth, String email, String currentGrade) {
 		super();
 		this.name = name;
 		this.dateOfBirth = dateOfBirth;

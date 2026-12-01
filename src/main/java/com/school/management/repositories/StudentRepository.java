@@ -1,5 +1,7 @@
 package com.school.management.repositories;
 
+import java.time.LocalDate;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -33,7 +35,7 @@ public class StudentRepository implements DaoRepository {
 					(rs, rowNum) -> new Student(
 						rs.getInt("id"),
 		                rs.getString("name"),
-		                rs.getDate("date_of_birth"),
+		                rs.getObject("date_of_birth", LocalDate.class),
 		                rs.getString("email"),
 		                rs.getString("current_grade")
 		        )));
