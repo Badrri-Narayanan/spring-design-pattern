@@ -6,9 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.school.management.model.People;
-import com.school.management.model.Person;
-import com.school.management.service.IPeopleService;
+import com.school.management.service.PeopleService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -16,16 +14,16 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/api")
 @RequiredArgsConstructor
 public class PeopleController {
-	private final IPeopleService peopleService;
+	private final PeopleService peopleService;
 
 	@GetMapping
-	public String test() {
+	public String healthCheck() {
 		return "server online";
 	}
 	
-	@GetMapping("/{people}/all")
-	public People<? extends Person> getPeople(@PathVariable String people,
+	@GetMapping("/{personType}/all")
+	public PeopleResponse getPeople(@PathVariable String personType,
 			@RequestParam(required = false) String searchTerm) {
-		return peopleService.getAllEntities(people, searchTerm);
+		return new PeopleResponse(peopleService.findPeople(personType, searchTerm));
 	}
 }

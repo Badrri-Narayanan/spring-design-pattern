@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class PeopleControllerAdvice {
 
-	@ExceptionHandler(InvalidPeopleException.class)
-	public ResponseEntity<Map<String, Object>> handleInvalidPeopleException(InvalidPeopleException ex) {
+	@ExceptionHandler(UnknownPersonTypeException.class)
+	public ResponseEntity<Map<String, Object>> handleUnknownPersonType(UnknownPersonTypeException ex) {
 		Map<String, Object> body = new LinkedHashMap<>();
 		body.put("timestamp", LocalDateTime.now());
 		body.put("message", ex.getMessage());

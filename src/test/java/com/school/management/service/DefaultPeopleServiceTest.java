@@ -1,0 +1,56 @@
+package com.school.management.service;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.util.List;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import com.school.management.exception.UnknownPersonTypeException;
+import com.school.management.model.Person;
+import com.school.management.model.Student;
+import com.school.management.repository.PeopleRepository;
+import com.school.management.repository.factory.PeopleRepositoryFactory;
+
+@ExtendWith(MockitoExtension.class)
+class DefaultPeopleServiceTest {
+
+	@Mock
+	PeopleRepositoryFactory repositoryFactory;
+
+	@Mock
+	PeopleRepository studentRepository;
+
+	@InjectMocks
+	DefaultPeopleService peopleService;
+
+	@Test
+	void returnsPeopleFromTheRepositoryForThePersonType() {
+		List<Student> students = List.of(new Student());
+		when(repositoryFactory.supports("student")).thenReturn(true);
+		when(repositoryFactory.getRepository("student")).thenReturn(studentRepository);
+		when(studentRepository.findByName("ann")).thenAnswer(invocation -> students);
+
+		List<? extends Person> result = peopleService.findPeople("student", "ann");
+
+		assertThat(result).isSameAs(students);
+	}
+
+	@Test
+	void rejectsUnknownPersonTypeWithoutTouchingRepositories() {
+		when(repositoryFactory.supports("parent")).thenReturn(false);
+
+		assertThatThrownBy(() -> peopleService.findPeople("parent", null))
+				.isInstanceOf(UnknownPersonTypeException.class)
+				.hasMessage("Unknown person type: parent");
+		verify(repositoryFactory, never()).getRepository("parent");
+	}
+}

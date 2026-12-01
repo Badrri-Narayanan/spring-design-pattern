@@ -1,4 +1,4 @@
-package com.school.management.repositories;
+package com.school.management.repository;
 
 /** Builds the SQL {@code LIKE} argument for a name search. */
 final class NameSearch {
