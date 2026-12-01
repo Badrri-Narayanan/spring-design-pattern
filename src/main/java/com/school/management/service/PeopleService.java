@@ -1,6 +1,5 @@
 package com.school.management.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.school.management.exception.InvalidPeopleException;
@@ -10,8 +9,11 @@ import com.school.management.repositoryFactory.AbstractDaoRepositoryFactory;
 @Service
 public class PeopleService implements IPeopleService {
 
-	@Autowired
-	AbstractDaoRepositoryFactory daoRepositoryFactory;
+	private final AbstractDaoRepositoryFactory daoRepositoryFactory;
+
+	public PeopleService(AbstractDaoRepositoryFactory daoRepositoryFactory) {
+		this.daoRepositoryFactory = daoRepositoryFactory;
+	}
 
 	@Override
 	public People getAllEntities(String modelName, String searchTerm) throws Exception {
