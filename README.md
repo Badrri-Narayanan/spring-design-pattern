@@ -1,5 +1,7 @@
 # Spring Boot REST API using Design Patterns
 
+[![CI](https://github.com/Badrri-Narayanan/spring-design-pattern/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Badrri-Narayanan/spring-design-pattern/actions/workflows/ci.yml)
+
 A small school-management REST API that lists students and teachers from MySQL.
 It exists to demonstrate a few design patterns in a Spring Boot application.
 
@@ -203,6 +205,9 @@ The integration tests start `mysql:8` through Testcontainers, seed it with
 
 - `StudentRepositoryIT` / `TeacherRepositoryIT` (`@JdbcTest`) test the real SQL
 - `SchoolManagementApplicationIT` boots the whole app and calls the API over HTTP
+
+GitHub Actions (`.github/workflows/ci.yml`) runs `./mvnw verify` on Java 17 and 21 for every pull
+request and every push to `main`.
 
 They need a running Docker engine. With Colima, point Testcontainers at its socket first:
 
