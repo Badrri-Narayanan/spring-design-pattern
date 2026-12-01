@@ -15,7 +15,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.school.management.exception.UnknownPersonTypeException;
-import com.school.management.model.student.Student;
+import com.school.management.model.Student;
 import com.school.management.service.PeopleService;
 
 @WebMvcTest(PeopleController.class)

@@ -1,7 +1,6 @@
-package com.school.management.model.teacher;
+package com.school.management.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.school.management.model.Person;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

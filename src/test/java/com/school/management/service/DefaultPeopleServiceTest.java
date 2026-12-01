@@ -16,7 +16,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.school.management.exception.UnknownPersonTypeException;
 import com.school.management.model.Person;
-import com.school.management.model.student.Student;
+import com.school.management.model.Student;
 import com.school.management.repository.PeopleRepository;
 import com.school.management.repository.factory.PeopleRepositoryFactory;
 

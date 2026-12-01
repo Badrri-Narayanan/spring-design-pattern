@@ -1,9 +1,8 @@
-package com.school.management.model.student;
+package com.school.management.model;
 
 import java.time.LocalDate;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.school.management.model.Person;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
