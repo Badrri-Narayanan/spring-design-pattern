@@ -27,9 +27,11 @@ public class TeacherRepository implements DaoRepository {
 
 	@Override
 	public People<? extends Person> getAll(String searchTerm) {
-		log.info("fetching list of teachers");
-		return new Teachers(jdbcTemplate.query("select id, name, email, edu_qualification, years_of_exp from teachers;",
+		log.info("fetching list of teachers matching '{}'", searchTerm);
+		return new Teachers(jdbcTemplate.query(
+				"select id, name, email, edu_qualification, years_of_exp from teachers where name like ?",
 				(rs, rowNum) -> new Teacher(rs.getString("name"), rs.getString("edu_qualification"),
-						rs.getString("email"), rs.getInt("years_of_exp"), rs.getInt("id"))));
+						rs.getString("email"), rs.getInt("years_of_exp"), rs.getInt("id")),
+				NameSearch.containsPattern(searchTerm)));
 	}
 }

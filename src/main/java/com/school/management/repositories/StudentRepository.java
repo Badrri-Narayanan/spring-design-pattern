@@ -29,15 +29,15 @@ public class StudentRepository implements DaoRepository {
 
 	@Override
 	public People<? extends Person> getAll(String searchTerm) {
-		log.info("fetching list of students");
+		log.info("fetching list of students matching '{}'", searchTerm);
 		return new Students(jdbcTemplate.query(
-				"select id, name, email, current_grade, date_of_birth from students;", 
-					(rs, rowNum) -> new Student(
+				"select id, name, email, current_grade, date_of_birth from students where name like ?",
+				(rs, rowNum) -> new Student(
 						rs.getInt("id"),
-		                rs.getString("name"),
-		                rs.getObject("date_of_birth", LocalDate.class),
-		                rs.getString("email"),
-		                rs.getString("current_grade")
-		        )));
+						rs.getString("name"),
+						rs.getObject("date_of_birth", LocalDate.class),
+						rs.getString("email"),
+						rs.getString("current_grade")),
+				NameSearch.containsPattern(searchTerm)));
 	}
 }
