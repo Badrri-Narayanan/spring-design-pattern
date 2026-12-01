@@ -4,10 +4,10 @@ import java.util.List;
 
 import com.school.management.model.People;
 
-public class Teachers extends People<Teacher> {
-	public Teachers() {
-	}
+import lombok.NoArgsConstructor;
 
+@NoArgsConstructor
+public class Teachers extends People<Teacher> {
 	public Teachers(List<Teacher> teachers) {
 		super(teachers);
 	}
