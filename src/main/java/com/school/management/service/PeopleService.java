@@ -1,8 +1,9 @@
 package com.school.management.service;
 
-import com.school.management.model.People;
+import java.util.List;
+
 import com.school.management.model.Person;
 
 public interface PeopleService {
-	People<? extends Person> findPeople(String personType, String searchTerm);
+	List<? extends Person> findPeople(String personType, String searchTerm);
 }

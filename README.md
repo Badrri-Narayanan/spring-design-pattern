@@ -11,8 +11,8 @@ It exists to demonstrate a few design patterns in a Spring Boot application.
   adding a repository class, without editing the factory.
 - **Programming to interfaces**: the controller depends on `PeopleService`, the service on
   `PeopleRepositoryFactory`, and the factory on `PeopleRepository`.
-- **Generic model hierarchy**: `People<T extends Person>` is the response wrapper, with
-  `Students` and `Teachers` as typed subclasses.
+- **Layered responses**: repositories return domain objects (`List<Student>`, `List<Teacher>`),
+  and only the controller wraps them in the `PeopleResponse` JSON envelope.
 
 Request flow: `PeopleController` → `DefaultPeopleService` → `DefaultPeopleRepositoryFactory` → `StudentRepository` / `TeacherRepository` → MySQL.
 

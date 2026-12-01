@@ -16,7 +16,6 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import com.school.management.exception.UnknownPersonTypeException;
 import com.school.management.model.student.Student;
-import com.school.management.model.student.Students;
 import com.school.management.service.PeopleService;
 
 @WebMvcTest(PeopleController.class)
@@ -31,7 +30,7 @@ class PeopleControllerTest {
 	@Test
 	void returnsPeopleUnderDataWithSearchTermPassedThrough() throws Exception {
 		Student viola = new Student(1, "Viola Byrd", LocalDate.of(1998, 2, 22), "viola@example.com", "Class 8");
-		when(peopleService.findPeople("student", "vio")).thenAnswer(invocation -> new Students(List.of(viola)));
+		when(peopleService.findPeople("student", "vio")).thenAnswer(invocation -> List.of(viola));
 
 		mockMvc.perform(get("/api/student/all").param("searchTerm", "vio"))
 				.andExpect(status().isOk())

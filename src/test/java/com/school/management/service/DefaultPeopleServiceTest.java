@@ -15,10 +15,8 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.school.management.exception.UnknownPersonTypeException;
-import com.school.management.model.People;
 import com.school.management.model.Person;
 import com.school.management.model.student.Student;
-import com.school.management.model.student.Students;
 import com.school.management.repository.PeopleRepository;
 import com.school.management.repository.factory.PeopleRepositoryFactory;
 
@@ -36,12 +34,12 @@ class DefaultPeopleServiceTest {
 
 	@Test
 	void returnsPeopleFromTheRepositoryForTheModel() {
-		Students students = new Students(List.of(new Student()));
+		List<Student> students = List.of(new Student());
 		when(repositoryFactory.supports("student")).thenReturn(true);
 		when(repositoryFactory.getRepository("student")).thenReturn(studentRepository);
 		when(studentRepository.findByName("ann")).thenAnswer(invocation -> students);
 
-		People<? extends Person> result = peopleService.findPeople("student", "ann");
+		List<? extends Person> result = peopleService.findPeople("student", "ann");
 
 		assertThat(result).isSameAs(students);
 	}

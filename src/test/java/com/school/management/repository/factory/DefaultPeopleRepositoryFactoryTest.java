@@ -7,7 +7,6 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import com.school.management.model.People;
 import com.school.management.model.Person;
 import com.school.management.repository.PeopleRepository;
 
@@ -47,7 +46,7 @@ class DefaultPeopleRepositoryFactoryTest {
 			}
 
 			@Override
-			public People<? extends Person> findByName(String searchTerm) {
+			public List<? extends Person> findByName(String searchTerm) {
 				return null;
 			}
 		};

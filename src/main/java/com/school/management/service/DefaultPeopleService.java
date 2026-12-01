@@ -1,9 +1,10 @@
 package com.school.management.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.school.management.exception.UnknownPersonTypeException;
-import com.school.management.model.People;
 import com.school.management.model.Person;
 import com.school.management.repository.factory.PeopleRepositoryFactory;
 
@@ -16,7 +17,7 @@ public class DefaultPeopleService implements PeopleService {
 	private final PeopleRepositoryFactory repositoryFactory;
 
 	@Override
-	public People<? extends Person> findPeople(String personType, String searchTerm) {
+	public List<? extends Person> findPeople(String personType, String searchTerm) {
 		requireSupported(personType);
 		return repositoryFactory.getRepository(personType).findByName(searchTerm);
 	}

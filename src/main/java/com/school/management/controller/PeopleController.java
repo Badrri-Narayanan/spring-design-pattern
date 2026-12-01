@@ -6,8 +6,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.school.management.model.People;
-import com.school.management.model.Person;
 import com.school.management.service.PeopleService;
 
 import lombok.RequiredArgsConstructor;
@@ -24,8 +22,8 @@ public class PeopleController {
 	}
 	
 	@GetMapping("/{personType}/all")
-	public People<? extends Person> getPeople(@PathVariable String personType,
+	public PeopleResponse getPeople(@PathVariable String personType,
 			@RequestParam(required = false) String searchTerm) {
-		return peopleService.findPeople(personType, searchTerm);
+		return new PeopleResponse(peopleService.findPeople(personType, searchTerm));
 	}
 }
